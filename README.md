@@ -1,53 +1,17 @@
-# Menu Makanan
+Aplikasi Menu Makanan merupakan aplikasi berbasis web yang dikembangkan menggunakan Laravel untuk mengelola data menu makanan. Aplikasi ini dikemas menggunakan Docker agar proses instalasi, konfigurasi, dan deployment dapat dilakukan secara lebih konsisten.
 
-Aplikasi web sederhana untuk mengelola menu warung: menampilkan, menambah, mengedit, dan menghapus data (CRUD).
+Teknologi yang Digunakan
 
-## Teknologi
-Laravel 13, PHP 8.3+, MySQL, HTML/CSS/JavaScript, Docker Compose (opsional).
+Framework: Laravel 13
 
-## Persyaratan
-Pilih salah satu:
-- **Manual:** PHP 8.3+ (ekstensi pdo_mysql, mbstring, xml, curl, zip), Composer 2, MySQL 8.
-- **Docker:** Docker Desktop.
+Programming Language: PHP 8.3
 
-Internet diperlukan saat instalasi pertama.
+Web Server: Apache
 
-## Konfigurasi database
-Salin `.env.example` menjadi `.env` (Windows: `copy .env.example .env`), lalu isi `DB_PASSWORD`.
-Jangan bagikan atau commit file `.env`.
+Database: MySQL 8.4
 
-## Cara menjalankan (manual)
-1. Buat database dan user di MySQL (ganti kata sandinya, samakan dengan `.env`):
+Containerization: Docker
 
-       CREATE DATABASE menu_makanan;
-       CREATE USER 'menu'@'localhost' IDENTIFIED BY 'isi_kata_sandi';
-       GRANT ALL PRIVILEGES ON menu_makanan.* TO 'menu'@'localhost';
+Orchestration: Docker Compose
 
-2. Jalankan di folder proyek:
-
-       composer install
-       cp .env.example .env      # isi DB_PASSWORD setelah ini
-       php artisan key:generate
-       php artisan migrate
-       php artisan serve
-
-## Cara menjalankan (Docker)
-1. Salin `.env.example` ke `.env`, isi `DB_PASSWORD`.
-2. `docker compose up --build`
-
-Migration berjalan otomatis. Untuk menjalankannya manual: `docker compose exec app php artisan migrate`.
-
-## Akses aplikasi
-Buka http://localhost:8000
-
-## Masalah umum
-- `Access denied`: DB_USERNAME/DB_PASSWORD di `.env` tidak sama dengan MySQL.
-- `Connection refused`: MySQL belum berjalan.
-- Port 8000 terpakai: `php artisan serve --port=8001`.
-
-## Struktur folder
-
-```
-app/  bootstrap/  config/  database/  public/  resources/  routes/  storage/  tests/
-```
-Penjelasan tiap file ada di PANDUAN.md.
+Deployment: Azure Virtual Machine (Ubuntu Server)
